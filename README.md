@@ -1,6 +1,6 @@
 # Study Atlas
 
-Study Atlas is a self-contained web app built from the hackathon PDF brief for **Topic 5: Personalized Study Help ChatBot**.
+Study Atlas is a self-contained web app built from the hackathon PDF brief for ** Personalized Study Help ChatBot**.
 
 Design reference: [DESIGN.md](./DESIGN.md)
 
