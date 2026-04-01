@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Atlas</title>
+    <link rel="stylesheet" href="/static/styles.css?v=3" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <header class="hero">
+        <div class="hero-copy card glow">
+          <p class="eyebrow">Personalized Study Help ChatBot</p>
+          <h1>Study Atlas</h1>
+          <p class="hero-text">
+            Drop in a source link, pull out the core ideas, and turn any study
+            material into summaries, topic maps, quizzes, and follow-up answers.
+          </p>
+          <div class="pill-row">
+            <span class="pill">PDF + ZIP aware</span>
+            <span class="pill">YouTube transcript support</span>
+            <span class="pill">Quiz with reasoning</span>
+            <span class="pill">Follow-up chat</span>
+          </div>
+        </div>
+
+        <section class="intake card">
+          <div class="section-heading">
+            <p class="eyebrow">Source Intake</p>
+            <h2>Analyze a study source</h2>
+          </div>
+
+          <div id="dropZone" class="drop-zone" tabindex="0">
+            <p class="drop-title">Drop a file here or choose one from your device</p>
+            <p class="drop-copy">
+              Best for PDFs, ZIPs, notes, and small study files you want to analyze directly in the browser.
+            </p>
+            <div class="drop-actions">
+              <label class="upload-btn" for="fileInput">Choose File</label>
+              <button id="sampleBtn" type="button" class="ghost-btn">Use Provided PDF Path</button>
+            </div>
+            <input id="fileInput" type="file" class="hidden-file-input" />
+            <p id="selectedFile" class="selected-file">No file selected yet.</p>
+          </div>
+
+          <label class="field">
+            <span>Content type</span>
+            <select id="contentType">
+              <option value="auto">Auto detect</option>
+              <option value="pdf">PDF</option>
+              <option value="video">Video</option>
+              <option value="audio">Audio</option>
+              <option value="image">Image</option>
+              <option value="archive">Compressed file</option>
+              <option value="text">Text/Notes</option>
+              <option value="web">Web page</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Source URL or local path</span>
+            <input
+              id="sourceUrl"
+              type="text"
+              placeholder="https://example.com/lecture.pdf or D:\hackathon\Untitled document.pdf"
+            />
+          </label>
+
+          <label class="field">
+            <span>Learning goal</span>
+            <textarea
+              id="learningGoal"
+              rows="3"
+              placeholder="Example: help me prepare for a viva, revise key concepts, or understand the main argument."
+            ></textarea>
+          </label>
+
+          <button id="analyzeBtn" class="primary-btn">Build My Study Pack</button>
+          <p class="hint">
+            Best offline results come from PDFs, readable web pages, ZIP files
+            with text/PDFs, and YouTube videos that expose transcripts.
+          </p>
+          <div id="status" class="status"></div>
+        </section>
+      </header>
+
+      <main id="results" class="results hidden">
+        <section class="card result-card">
+          <div class="section-heading">
+            <p class="eyebrow">Summary</p>
+            <h2 id="sourceTitle">Study source</h2>
+          </div>
+          <div class="meta-row" id="sourceMeta"></div>
+          <p id="summaryText" class="summary-copy"></p>
+        </section>
+
+        <section class="grid-two">
+          <article class="card result-card">
+            <div class="section-heading">
+              <p class="eyebrow">Core Ideas</p>
+              <h2>What to remember</h2>
+            </div>
+            <div id="takeawayList" class="stack-list"></div>
+          </article>
+
+          <article class="card result-card">
+            <div class="section-heading">
+              <p class="eyebrow">Study Flow</p>
+              <h2>Quick review plan</h2>
+            </div>
+            <div id="reviewPlan" class="stack-list"></div>
+          </article>
+        </section>
+
+        <section class="grid-two">
+          <article class="card result-card">
+            <div class="section-heading">
+              <p class="eyebrow">Topic Map</p>
+              <h2>Key themes</h2>
+            </div>
+            <div id="topicList" class="topic-grid"></div>
+          </article>
+
+          <article class="card result-card">
+            <div class="section-heading">
+              <p class="eyebrow">Source Notes</p>
+              <h2>Extraction notes</h2>
+            </div>
+            <ul id="sourceNotes" class="notes-list"></ul>
+          </article>
+        </section>
+
+        <section class="card result-card">
+          <div class="section-heading">
+            <p class="eyebrow">Knowledge Expansion</p>
+            <h2>Recommended resources</h2>
+          </div>
+          <div id="resourceList" class="resource-grid"></div>
+        </section>
+
+        <section class="grid-two">
+          <article class="card result-card">
+            <div class="section-heading">
+              <p class="eyebrow">Quiz</p>
+              <h2>Test your understanding</h2>
+            </div>
+            <div id="quizList" class="quiz-list"></div>
+          </article>
+
+          <article class="card result-card">
+            <div class="section-heading">
+              <p class="eyebrow">Follow-up Chat</p>
+              <h2>Ask deeper questions</h2>
+            </div>
+
+            <div id="chatLog" class="chat-log">
+              <div class="chat-bubble assistant">
+                Ask about definitions, comparisons, examples, exam angles, or
+                anything the summary made you curious about.
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Your question</span>
+              <textarea
+                id="chatInput"
+                rows="3"
+                placeholder="What is the main objective of this source?"
+              ></textarea>
+            </label>
+            <button id="chatBtn" class="secondary-btn">Ask Study Atlas</button>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <template id="quizTemplate">
+      <div class="quiz-card">
+        <p class="quiz-prompt"></p>
+        <textarea rows="3" class="quiz-answer" placeholder="Type your answer here"></textarea>
+        <button class="secondary-btn quiz-submit">Check Answer</button>
+        <div class="quiz-feedback hidden"></div>
+      </div>
+    </template>
+
+    <script src="/static/client.js?v=3" defer></script>
+  </body>
+</html>

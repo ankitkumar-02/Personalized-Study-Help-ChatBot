@@ -1,0 +1,1 @@
+Neural networks use layers, activation functions, optimization, and backpropagation.
